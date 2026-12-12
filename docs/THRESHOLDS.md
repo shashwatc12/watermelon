@@ -20,6 +20,12 @@
 
 **Held-out caveat.** The threshold was first chosen on the 30 tuning examples (recall 91%). On the 20 held-out examples recall at 0.2 was 71%, and 0.3 had a lower cost there (20 vs 25). Both numbers are small-sample. Treat 0.2 as a defensible starting point, not a tuned optimum.
 
+## Thin updates (SHI-109)
+
+`POLICY.thinUnderWords` is **6**. An update with fewer words than that after its "Status: X." label has no facts to check the label against, so code calls its health `unclear` and sends it to a human. Two exceptions keep real signal: a red call from Jev stays red ("Production is down" is short but not empty), and stated lateness still goes to the code floor. Unclear is checked before the escalate score, so a high score on an empty update goes to review, not to an executive.
+
+Why 6: the thin labelled updates have 3 and 4 body words; the shortest factual one ("Released v2.3 Tuesday. All 14 milestones met. No open risks.") has 10. A very short green like "All good, shipped early." (4 words) now goes to a human, which costs a review, not a miss.
+
 ## Severity weights (SHI-123)
 
 The reports also give a **severity-weighted error rate** for the final health call, because a missed red is worse than a missed yellow. Cost of the call (columns) when the facts support the row:

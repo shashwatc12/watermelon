@@ -28,6 +28,12 @@ export function latenessDays(text) {
   return Math.round(max);
 }
 
+/** Words in the update once a leading "Status: X." label is removed. Thin updates have almost none. */
+export function bodyWords(text) {
+  const body = text.replace(/^\s*status\s*[:\-]\s*[a-z -]+?(?:[.!\n]|$)/i, "");
+  return body.trim().split(/\s+/).filter(Boolean).length;
+}
+
 export function extractFacts(text) {
-  return { claimed: claimedStatus(text), latenessDays: latenessDays(text) };
+  return { claimed: claimedStatus(text), latenessDays: latenessDays(text), bodyWords: bodyWords(text) };
 }
