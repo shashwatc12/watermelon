@@ -333,7 +333,8 @@
 
   <footer>
     Code reads the numbers (the claimed label, “3 weeks late” → days); Jev reads the language. Escalation thresholds are
-    policy, set from a labelled eval, not model output. Your update is not stored. The optional model comparison sends your text to Groq, and only when you click it. Samples are synthetic — please don’t paste anything confidential. <a href="https://github.com/shashwatc12/watermelon" target="_blank" rel="noopener">Source, eval and method</a>.
+    policy, set from a labelled eval, not model output. Your update is not stored unless you tick the box when leaving
+    feedback; votes are recorded without it. The optional model comparison sends your text to Groq, and only when you click it. Samples are synthetic — please don’t paste anything confidential. <a href="https://github.com/shashwatc12/watermelon" target="_blank" rel="noopener">Source, eval and method</a>.
   </footer>
 </main>
 
@@ -445,6 +446,7 @@ function render(d) {
   const act = el("b", null, ACTION[v.action] + ".");
   const detail = v.watermelon
     ? ` The update calls itself ${claimed}, but the facts in it support ${v.actual}.`
+    : !actual ? ` There is too little in the update to check${claimed ? ` the ${claimed} label` : ""} against.`
     : claimed ? ` The ${claimed} label matches what the update describes.`
     : " No status label was stated in the update.";
   const floor = v.floorApplied ? ` Code raised health to ${v.floorApplied} because the text states ${facts.latenessDays} days of lateness.` : "";
@@ -459,7 +461,7 @@ function render(d) {
   $("cmpGo").textContent = "Compare with Qwen3.8-27B";
   receipt = d.receipt || null;
   agree = null;
-  $("fb").hidden = true; // closed project: votes are no longer collected or read
+  $("fb").hidden = !receipt;
   $("ask").replaceChildren(el("p", null, "Was this call right?"), $("yes"), $("no"));
   $("yes").setAttribute("aria-pressed", "false");
   $("no").setAttribute("aria-pressed", "false");

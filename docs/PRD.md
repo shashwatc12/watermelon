@@ -34,7 +34,7 @@ The outcome metric is the honest gap: everything I can measure is a proxy for it
 ## Decisions and trade-offs
 - **A miss costs more than a false alarm.** Assumed 10:1, which is *not* derived from data. Escalate at `noul >= 0.2` with a human-review band from 0.1. Held-out recall at that cut-off was 71% vs 91% on the tuning set, so it is a starting point.
 - **Code does arithmetic, Jev does language,** because Jev's docs describe date and maths as weak spots.
-- **Unclear routes to a human.** The design intends it; measured 0/2 on the thin updates, so it is a known gap.
+- **Unclear routes to a human.** Measured 3/3 on the thin updates (tuning + held-out) after SHI-109; was 0/3. Small sample.
 - **No storage of update text by default.** Zero retention keeps a public demo safe to share; the cost is no trend view and no re-labelling unless a reviewer opts in.
 
 ## Launch gates and kill criteria

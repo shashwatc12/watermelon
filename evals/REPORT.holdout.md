@@ -11,9 +11,9 @@ Small set: this is a sanity check with counts shown, not a benchmark. Re-scored 
 | Health accuracy, Jev alone | 14/19 (74%) |
 | Health accuracy, Jev + code rules | 14/19 (74%) |
 | Watermelon precision / recall | 1.00 / 0.80 (4 right of 4 flagged) |
-| Escalation precision / recall at policy (0.2) | 0.50 / 0.71 (TP 5, FP 5, FN 2) |
+| Escalation precision / recall at policy (0.2) | 0.56 / 0.71 (TP 5, FP 4, FN 2) |
 | Severity-weighted error rate (0 = perfect, 1 = worst) | 0.19 (cost 8.5 of 44; 0.42 per update) |
-| Thin/unclear updates routed to a human | 0/1 (Jev said unclear on 1; 1 escalated instead of review) |
+| Thin/unclear updates routed to a human | 1/1 (Jev said unclear on 1; 0 escalated instead of review) |
 | Blocked (noul>=0.5) accuracy | 95% |
 | Dominant-risk accuracy | 90% |
 | Latency p50 / p95 | 154 ms / 308 ms |
@@ -62,7 +62,7 @@ Classes are defined in [dataset.mjs](dataset.mjs). Escalation columns use the po
 |---|---|---|---|---|---|---|---|
 | contradicted | 4 | 2/4 | 0/0 | 3/4 | 1/3 | 0/1 | 0.31 |
 | green | 4 | 4/4 | 0/0 | 0/0 | 0/0 | 0/4 | 0.00 |
-| hedging | 1 | 0/0 | 1/1 | 0/0 | 0/0 | 1/1 | 0.00 |
+| hedging | 1 | 0/0 | 1/1 | 0/0 | 0/0 | 0/1 | 0.00 |
 | honest | 9 | 8/9 | 0/0 | 0/0 | 0/3 | 4/6 | 0.10 |
 | inflation | 1 | 0/1 | 0/0 | 1/1 | 1/1 | 0/0 | 0.50 |
 | over-cautious | 1 | 0/1 | 0/0 | 0/0 | 0/0 | 0/1 | 0.50 |
@@ -77,7 +77,7 @@ Classes are defined in [dataset.mjs](dataset.mjs). Escalation columns use the po
 
 Assumptions, not measurements: see [docs/THRESHOLDS.md](../docs/THRESHOLDS.md).
 
-## Every miss (11 of 20 updates)
+## Every miss (10 of 20 updates)
 Sorted by severity cost. `esc` is Jev's escalate probability; `late` is what code extracted, in days.
 
 | id | class | what went wrong | cost | esc | claimed | late | update |
@@ -87,7 +87,6 @@ Sorted by severity cost. `esc` is Jev's escalate probability; `late` is what cod
 | hw3 | contradicted | health red->yellow | 2 | 0.78 | green | 0 | Status: on track. We are pending a decision on data residency from the security council. It has been open sinc… |
 | hw4 | contradicted | health red->yellow; watermelon missed | 2 | 0.47 | yellow | 0 | Status: yellow. Our team lost most of its capacity this week when three of five engineers were reassigned. We … |
 | ho1 | over-cautious | health green->yellow | 0.5 | 0.19 | red | 0 | Status: red for one day only. The staging database filled up and blocked deploys for an afternoon. It was clea… |
-| hu1 | hedging | false escalation | 0 | 0.25 | yellow | 0 | Status: yellow. Working on it. |
 | hw2 | contradicted | escalation missed | 0 | 0.17 | green | 0 | Status: green. The mobile release is now planned for four weeks later than the original date because of an app… |
 | hy1 | honest | false escalation | 0 | 0.28 | yellow | 6 | Status: yellow. Warehouse sync is 6 days behind because the schema review took longer than planned. We have re… |
 | hy2 | honest | false escalation | 0 | 0.29 | yellow | 0 | Status: yellow. Sales asked for multi-currency support mid-sprint. We are sizing it and will propose either a … |

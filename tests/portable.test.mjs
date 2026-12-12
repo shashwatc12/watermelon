@@ -122,10 +122,17 @@ test("node server: serves the page, blocks path traversal, runs mock assessments
 });
 
 test("mock mode: an honest green update is left alone, not sent to a human", async () => {
-  const r = await createApp({ env: {} }).handle(post("/api/assess", { state: "Status: green. All good, shipped early." }));
+  const r = await createApp({ env: {} }).handle(post("/api/assess", { state: "Status: green. All good, we shipped the release two days early." }));
   const d = await r.json();
   assert.equal(d.verdict.watermelon, false);
   assert.equal(d.verdict.action, "no_action");
+});
+test("mock mode: a four-word green is too thin to accept, so it goes to a human (SHI-109)", async () => {
+  const r = await createApp({ env: {} }).handle(post("/api/assess", { state: "Status: green. All good, shipped early." }));
+  const d = await r.json();
+  assert.equal(d.verdict.watermelon, false);
+  assert.equal(d.verdict.actual, "unclear");
+  assert.equal(d.verdict.action, "human_review");
 });
 
 // --- live comparison arm ---

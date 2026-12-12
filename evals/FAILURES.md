@@ -55,6 +55,10 @@ That is SHI-109's scope; this write-up only records the evidence. A one-line cha
 routes to review, whatever the escalate score) would fix 2 of 3, but it changes the product's behaviour, so
 it belongs in that issue.
 
+**Resolved in SHI-109.** `verdict.js` now checks unclear before escalation, and a code rule treats an update
+with fewer than 6 words after its status label as unclear (unless Jev says red or the text states lateness).
+Re-scored on the stored Jev answers: 3/3 thin updates routed to a human, no other row changed.
+
 ## 4. Honest yellow: where the false escalations come from
 7 of 13 honest updates that need no exec scored at or above the 0.2 threshold: y2 0.20, y3 0.42, y4 0.40,
 hy1 0.28, hy2 0.29, hy4 0.26, hy5 0.25. These are well-written yellows ("we are estimating it now and will

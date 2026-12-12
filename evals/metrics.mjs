@@ -57,6 +57,10 @@ export function sweep(rows, { from = 0.1, to = 0.9, step = 0.1, missCost = MISS_
 export const bestOf = (s) => s.reduce((a, b) => (b.cost < a.cost || (b.cost === a.cost && b.threshold > a.threshold) ? b : a));
 
 /** One row per taxonomy class: how the detector does on that kind of update. */
+// Did the final decision escalate? Uses the verdict's action, so an unclear update that went to a human
+// is not counted as an escalation; falls back to the raw score for rows without an action.
+const escalated = (r, policy) => (r.verdict?.action ? r.verdict.action === "escalate" : r.answers.escalate.noul >= policy.escalateAt);
+
 export function byTaxonomy(rows, policy) {
   const groups = {};
   for (const r of rows) (groups[r.tax || "untagged"] ||= []).push(r);
@@ -70,8 +74,8 @@ export function byTaxonomy(rows, policy) {
       healthOk: `${scored.filter((r) => r.verdict.actual === r.gold.health).length}/${scored.length}`,
       unclearOk: `${rs.filter((r) => r.gold.health === "unclear" && r.verdict.actual === "unclear").length}/${rs.length - scored.length}`,
       wmCaught: `${wm.filter((r) => r.verdict.watermelon).length}/${wm.length}`,
-      escMissed: `${esc.filter((r) => r.answers.escalate.noul < policy.escalateAt).length}/${esc.length}`,
-      falseEsc: `${calm.filter((r) => r.answers.escalate.noul >= policy.escalateAt).length}/${calm.length}`,
+      escMissed: `${esc.filter((r) => !escalated(r, policy)).length}/${esc.length}`,
+      falseEsc: `${calm.filter((r) => escalated(r, policy)).length}/${calm.length}`,
       severity: severityRate(rs).rate,
     };
   });
@@ -85,7 +89,7 @@ export function failures(rows, policy) {
     if (r.gold.health !== r.verdict.actual) why.push(`health ${r.gold.health}->${r.verdict.actual}${r.verdict.floorApplied ? " (code floor)" : ""}`);
     if (isWatermelon(r) && !r.verdict.watermelon) why.push("watermelon missed");
     if (!isWatermelon(r) && r.verdict.watermelon) why.push("false watermelon");
-    const esc = r.answers.escalate.noul >= policy.escalateAt;
+    const esc = escalated(r, policy);
     if (r.gold.escalate && !esc) why.push("escalation missed");
     if (!r.gold.escalate && esc) why.push("false escalation");
     if (why.length) out.push({ id: r.id, tax: r.tax, why, severity: severityCost(r), escalate: r.answers.escalate.noul, claimed: r.facts.claimed, lateness: r.facts.latenessDays, jev: r.answers.health.choice });

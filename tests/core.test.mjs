@@ -49,6 +49,30 @@ test("unclear health always routes to a human", () => {
   assert.equal(v.actual, "unclear");
   assert.equal(v.action, "human_review");
 });
+test("unclear health routes to a human even when the escalate score is high (SHI-109)", () => {
+  const v = verdict(ans("unclear", 0.3), { claimed: "yellow", latenessDays: 0 });
+  assert.equal(v.action, "human_review");
+  assert.equal(v.watermelon, false);
+});
+test("thin updates are unclear and go to a human (SHI-109)", () => {
+  assert.equal(extractFacts("Status: green. Nothing new this week.").bodyWords, 4);
+  assert.equal(extractFacts("Status: yellow. Working on it.").bodyWords, 3);
+  const v = verdict(ans("green", 0.09), extractFacts("Status: green. Nothing new this week."));
+  assert.equal(v.actual, "unclear");
+  assert.equal(v.thinApplied, true);
+  assert.equal(v.action, "human_review");
+  assert.equal(v.watermelon, false);
+});
+test("short but factual updates are not treated as thin", () => {
+  const facts = extractFacts("Status: green. Released v2.3 Tuesday. All 14 milestones met. No open risks.");
+  assert.equal(verdict(ans("green", 0.02), facts).actual, "green");
+  // A thin red keeps its red and can still escalate.
+  const red = verdict(ans("red", 0.9), extractFacts("Status: red. Production is down."));
+  assert.equal(red.actual, "red");
+  assert.equal(red.action, "escalate");
+  // Facts without the length field (comparison path) are never thin.
+  assert.equal(verdict(ans("green", 0.02), { claimed: "green", latenessDays: 0 }).actual, "green");
+});
 test("mock answers have every question and cost tokens", () => {
   const m = mockAnswers("Status: green. Vendor is blocked.");
   for (const k of ["health", "blocked", "slipped", "escalate", "spin", "risk"]) assert.ok(m.answers[k], k);

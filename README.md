@@ -144,7 +144,7 @@ The threshold above was tuned on updates I wrote and labelled myself, which is t
 
 - 50 examples, all synthetic, all written by the author. A sanity check, not a benchmark.
 - The threshold was tuned on the first 30. On the held-out 20, recall at 0.2 dropped from 91% to 71%: treat 0.2 as a starting point.
-- Thin updates are a weak spot: on the two deliberately empty updates ("Nothing new this week"), Jev did not answer `unclear` and neither was routed to a human (0/2).
+- Thin updates now go to a human (3/3 across tuning and held-out, re-scored on stored Jev answers; was 0/3). Two fixes in code, not in Jev: an `unclear` health routes to review before the escalate check, and an update with fewer than 6 words after its status label is treated as `unclear` unless Jev calls it red or it states lateness. A side effect: a very short green like "All good, shipped early." now goes to a human too. Only 3 thin updates are labelled, so this is a sanity check.
 - Jev alone is not the product: the 71% → 79% lift comes from code rules. A design choice, and a stated one.
 - Text only, English only. It judges the wording of an update, not the truth of the program.
 - No user research yet (see above).

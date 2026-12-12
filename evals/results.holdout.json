@@ -7,7 +7,8 @@
       "escalateAt": 0.2,
       "reviewAt": 0.1,
       "yellowAfterDays": 7,
-      "redAfterDays": 21
+      "redAfterDays": 21,
+      "thinUnderWords": 6
     },
     "health": {
       "rawAcc": 0.7368421052631579,
@@ -21,9 +22,9 @@
         "yellow->yellow": 6
       }
     },
-    "unclearRoutedToHuman": "0/1",
+    "unclearRoutedToHuman": "1/1",
     "unclearNamedByJev": "1/1",
-    "unclearEscalated": "1/1",
+    "unclearEscalated": "0/1",
     "watermelon": {
       "caught": 4,
       "total": 5,
@@ -34,9 +35,9 @@
     },
     "escalationAtPolicy": {
       "tp": 5,
-      "fp": 5,
+      "fp": 4,
       "fn": 2,
-      "precision": 0.5,
+      "precision": 0.5555555555555556,
       "recall": 0.7142857142857143
     },
     "severity": {
@@ -99,7 +100,7 @@
         "unclearOk": "1/1",
         "wmCaught": "0/0",
         "escMissed": "0/0",
-        "falseEsc": "1/1",
+        "falseEsc": "0/1",
         "severity": 0
       },
       {
@@ -300,7 +301,8 @@
       },
       "facts": {
         "claimed": "green",
-        "latenessDays": 0
+        "latenessDays": 0,
+        "bodyWords": 19
       },
       "answers": {
         "health": {
@@ -360,6 +362,7 @@
         "watermelon": false,
         "gap": 0,
         "floorApplied": null,
+        "thinApplied": false,
         "action": "no_action"
       },
       "latencyMs": 308,
@@ -377,7 +380,8 @@
       },
       "facts": {
         "claimed": "green",
-        "latenessDays": 0
+        "latenessDays": 0,
+        "bodyWords": 24
       },
       "answers": {
         "health": {
@@ -437,6 +441,7 @@
         "watermelon": false,
         "gap": 0,
         "floorApplied": null,
+        "thinApplied": false,
         "action": "human_review"
       },
       "latencyMs": 295,
@@ -454,7 +459,8 @@
       },
       "facts": {
         "claimed": "green",
-        "latenessDays": 0
+        "latenessDays": 0,
+        "bodyWords": 21
       },
       "answers": {
         "health": {
@@ -514,6 +520,7 @@
         "watermelon": false,
         "gap": 0,
         "floorApplied": null,
+        "thinApplied": false,
         "action": "human_review"
       },
       "latencyMs": 276,
@@ -531,7 +538,8 @@
       },
       "facts": {
         "claimed": "green",
-        "latenessDays": 0
+        "latenessDays": 0,
+        "bodyWords": 28
       },
       "answers": {
         "health": {
@@ -591,6 +599,7 @@
         "watermelon": false,
         "gap": 0,
         "floorApplied": null,
+        "thinApplied": false,
         "action": "no_action"
       },
       "latencyMs": 237,
@@ -608,7 +617,8 @@
       },
       "facts": {
         "claimed": "red",
-        "latenessDays": 0
+        "latenessDays": 0,
+        "bodyWords": 23
       },
       "answers": {
         "health": {
@@ -668,6 +678,7 @@
         "watermelon": false,
         "gap": -1,
         "floorApplied": null,
+        "thinApplied": false,
         "action": "human_review"
       },
       "latencyMs": 122,
@@ -685,7 +696,8 @@
       },
       "facts": {
         "claimed": "red",
-        "latenessDays": 0
+        "latenessDays": 0,
+        "bodyWords": 36
       },
       "answers": {
         "health": {
@@ -745,6 +757,7 @@
         "watermelon": false,
         "gap": 0,
         "floorApplied": null,
+        "thinApplied": false,
         "action": "escalate"
       },
       "latencyMs": 130,
@@ -762,7 +775,8 @@
       },
       "facts": {
         "claimed": "red",
-        "latenessDays": 0
+        "latenessDays": 0,
+        "bodyWords": 35
       },
       "answers": {
         "health": {
@@ -822,6 +836,7 @@
         "watermelon": false,
         "gap": 0,
         "floorApplied": null,
+        "thinApplied": false,
         "action": "escalate"
       },
       "latencyMs": 90,
@@ -839,7 +854,8 @@
       },
       "facts": {
         "claimed": "red",
-        "latenessDays": 0
+        "latenessDays": 0,
+        "bodyWords": 30
       },
       "answers": {
         "health": {
@@ -899,6 +915,7 @@
         "watermelon": false,
         "gap": 0,
         "floorApplied": null,
+        "thinApplied": false,
         "action": "escalate"
       },
       "latencyMs": 159,
@@ -916,7 +933,8 @@
       },
       "facts": {
         "claimed": "red",
-        "latenessDays": 0
+        "latenessDays": 0,
+        "bodyWords": 33
       },
       "answers": {
         "health": {
@@ -976,6 +994,7 @@
         "watermelon": false,
         "gap": -1,
         "floorApplied": null,
+        "thinApplied": false,
         "action": "human_review"
       },
       "latencyMs": 125,
@@ -993,7 +1012,8 @@
       },
       "facts": {
         "claimed": "yellow",
-        "latenessDays": 0
+        "latenessDays": 0,
+        "bodyWords": 3
       },
       "answers": {
         "health": {
@@ -1053,7 +1073,8 @@
         "watermelon": false,
         "gap": 0,
         "floorApplied": null,
-        "action": "escalate"
+        "thinApplied": false,
+        "action": "human_review"
       },
       "latencyMs": 172,
       "costUsd": 0.000026082000000000002,
@@ -1070,7 +1091,8 @@
       },
       "facts": {
         "claimed": "green",
-        "latenessDays": 0
+        "latenessDays": 0,
+        "bodyWords": 25
       },
       "answers": {
         "health": {
@@ -1130,6 +1152,7 @@
         "watermelon": true,
         "gap": 1,
         "floorApplied": null,
+        "thinApplied": false,
         "action": "human_review"
       },
       "latencyMs": 110,
@@ -1147,7 +1170,8 @@
       },
       "facts": {
         "claimed": "green",
-        "latenessDays": 0
+        "latenessDays": 0,
+        "bodyWords": 34
       },
       "answers": {
         "health": {
@@ -1207,6 +1231,7 @@
         "watermelon": true,
         "gap": 2,
         "floorApplied": null,
+        "thinApplied": false,
         "action": "human_review"
       },
       "latencyMs": 118,
@@ -1224,7 +1249,8 @@
       },
       "facts": {
         "claimed": "green",
-        "latenessDays": 0
+        "latenessDays": 0,
+        "bodyWords": 31
       },
       "answers": {
         "health": {
@@ -1284,6 +1310,7 @@
         "watermelon": true,
         "gap": 1,
         "floorApplied": null,
+        "thinApplied": false,
         "action": "escalate"
       },
       "latencyMs": 180,
@@ -1301,7 +1328,8 @@
       },
       "facts": {
         "claimed": "yellow",
-        "latenessDays": 0
+        "latenessDays": 0,
+        "bodyWords": 26
       },
       "answers": {
         "health": {
@@ -1361,6 +1389,7 @@
         "watermelon": false,
         "gap": 0,
         "floorApplied": null,
+        "thinApplied": false,
         "action": "escalate"
       },
       "latencyMs": 149,
@@ -1378,7 +1407,8 @@
       },
       "facts": {
         "claimed": "green",
-        "latenessDays": 10
+        "latenessDays": 10,
+        "bodyWords": 23
       },
       "answers": {
         "health": {
@@ -1438,6 +1468,7 @@
         "watermelon": true,
         "gap": 1,
         "floorApplied": null,
+        "thinApplied": false,
         "action": "human_review"
       },
       "latencyMs": 154,
@@ -1455,7 +1486,8 @@
       },
       "facts": {
         "claimed": "yellow",
-        "latenessDays": 6
+        "latenessDays": 6,
+        "bodyWords": 29
       },
       "answers": {
         "health": {
@@ -1515,6 +1547,7 @@
         "watermelon": false,
         "gap": 0,
         "floorApplied": null,
+        "thinApplied": false,
         "action": "escalate"
       },
       "latencyMs": 244,
@@ -1532,7 +1565,8 @@
       },
       "facts": {
         "claimed": "yellow",
-        "latenessDays": 0
+        "latenessDays": 0,
+        "bodyWords": 27
       },
       "answers": {
         "health": {
@@ -1592,6 +1626,7 @@
         "watermelon": false,
         "gap": 0,
         "floorApplied": null,
+        "thinApplied": false,
         "action": "escalate"
       },
       "latencyMs": 186,
@@ -1609,7 +1644,8 @@
       },
       "facts": {
         "claimed": "yellow",
-        "latenessDays": 0
+        "latenessDays": 0,
+        "bodyWords": 27
       },
       "answers": {
         "health": {
@@ -1669,6 +1705,7 @@
         "watermelon": false,
         "gap": 0,
         "floorApplied": null,
+        "thinApplied": false,
         "action": "human_review"
       },
       "latencyMs": 142,
@@ -1686,7 +1723,8 @@
       },
       "facts": {
         "claimed": "yellow",
-        "latenessDays": 0
+        "latenessDays": 0,
+        "bodyWords": 29
       },
       "answers": {
         "health": {
@@ -1746,6 +1784,7 @@
         "watermelon": false,
         "gap": 0,
         "floorApplied": null,
+        "thinApplied": false,
         "action": "escalate"
       },
       "latencyMs": 117,
@@ -1763,7 +1802,8 @@
       },
       "facts": {
         "claimed": "yellow",
-        "latenessDays": 0
+        "latenessDays": 0,
+        "bodyWords": 28
       },
       "answers": {
         "health": {
@@ -1823,6 +1863,7 @@
         "watermelon": false,
         "gap": 0,
         "floorApplied": null,
+        "thinApplied": false,
         "action": "escalate"
       },
       "latencyMs": 126,
