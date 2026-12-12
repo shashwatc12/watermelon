@@ -445,6 +445,7 @@ function render(d) {
   const act = el("b", null, ACTION[v.action] + ".");
   const detail = v.watermelon
     ? ` The update calls itself ${claimed}, but the facts in it support ${v.actual}.`
+    : !actual ? ` There is too little in the update to check${claimed ? ` the ${claimed} label` : ""} against.`
     : claimed ? ` The ${claimed} label matches what the update describes.`
     : " No status label was stated in the update.";
   const floor = v.floorApplied ? ` Code raised health to ${v.floorApplied} because the text states ${facts.latenessDays} days of lateness.` : "";
